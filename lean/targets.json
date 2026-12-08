@@ -9,5 +9,36 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-181151-72F4-DDMOGThreeCyclesSixAttachmentVerticesMinimumLength",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Restrict Question 1.10 to $p=3$ and $s=6$. A common length $L\\ge 3$ is feasible if three vertex-disjoint directed $L$-cycles form an ornament with exactly six attachment vertices on some finite difference distance magic oriented base with its given labeling. Prove that the least feasible length is $7$. Prove attainment at $L=7$ and the bound $L\\ge 7$ for every feasible attachment on any such base.",
+          "title": "Minimum common length of three directed cycles with exactly six attachment vertices",
+          "value": "The minimum $7$ identifies the shortest common length at which three directed cycles can simultaneously balance weights at exactly six attachment vertices under consecutive labeling."
+        },
+        "zh": {
+          "statement": "将问题 1.10 限定为 $p=3$、$s=6$。若存在一个有限差分距离幻定向基图及其指定标号，使三个顶点互不相交的有向 $L$ 圈构成恰有六个连接点的饰图，则称公共圈长 $L\\ge 3$ 可行。证明最小可行圈长为 $7$。证明 $L=7$ 可达，并证明对任意这样的基图，每个可行的连接均满足 $L\\ge 7$。",
+          "title": "恰有六个连接点的三个有向圈的最小公共圈长",
+          "value": "最小值 $7$ 确定了连续标号下三个有向圈能使恰六个连接点同时达到权平衡的最短公共圈长。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Roza Aceska",
+          "McKailyn Lort",
+          "Allison Ripperger",
+          "Zach Wilcher"
+        ],
+        "locator": "arXiv:2611.10196v1, §1.2 Question 1.10 at p = 3 and s = 6 (p. 4), with §1.1 Definitions 1.1–1.5, equation (1) and Theorem 1.7.",
+        "path": "README.md",
+        "prior_credit": "Aceska, Lort, Ripperger and Wilcher posed Question 1.10. Their Proposition 2.7 constructs six directed 4-cycles with six attachment vertices. The TrureTuring contributors proved the three-cycle, six-attachment case in threeCycles_sixNode_minimum at b89bb4cfce96ac716857dc8d6ff588befbf65ffd. They prove the universal length lower bound and attain it on every labeled oriented DDM base of order seven. For length seven the balance parity excludes even base orders.",
+        "revision": "5ed7a38cbd4a5e4f0b19e36c8875ebd9e8a6b005",
+        "sha256": "0eb2c843b6e8e1f99bb787370d68fe4ef86670c915d19f50ba06109b66c835ff"
+      },
+      "state": "preparing",
+      "target_digest": "240bc707f941e45f5875018ddec4165266747f221c47273ebac09f156af909e2"
+    }
+  }
 }
