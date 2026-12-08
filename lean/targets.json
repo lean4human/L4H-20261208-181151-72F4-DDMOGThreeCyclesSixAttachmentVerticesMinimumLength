@@ -24,6 +24,30 @@
           "value": "最小值 $7$ 确定了连续标号下三个有向圈能使恰六个连接点同时达到权平衡的最短公共圈长。"
         }
       },
+      "review": {
+        "boundary_cases": "L starts at three. Isolated vertices and edgeless bases are permitted. Six distinct base endpoints require at least six base vertices.",
+        "correspondence": {
+          "conclusion": "Seven belongs to the feasible set, and every feasible common length is at least seven.",
+          "correspondence": "The exact Lean target implements the weighted sum with signed cross arcs and counts distinct incident base vertices. IsLeast captures attainment and the lower bound.",
+          "definitions": "Definitions 1.1–1.2 specify finite simple orientations and DDM labels. Definitions 1.4–1.5 and equation (1) specify the unshifted weighted sum, label ranges and number of attachment vertices.",
+          "hypotheses": "Feasibility requires a finite oriented DDM base with its specified labeling, three disjoint directed cycles of common length L ≥ 3, and one ornament labeling producing a DDM join at exactly six sites.",
+          "reviewer": "site-review-7CZteEfllYXmhTtCMU8Fs4GDFRUSa4BgFX17Px8bGG0",
+          "scope": "The minimum ranges over finite labeled bases. The witness has order seven, and the lower bound applies at arbitrary base order.",
+          "source_statement": "Aceska, Lort, Ripperger and Wilcher, Questions of minimality for DDMOGs and cycle ornaments, arXiv:2611.10196v1, 6 November 2026, §1.2, p. 4, Question 1.10 at p = 3 and s = 6."
+        },
+        "dependencies": "The target uses Mathlib. The supplied solution invokes the pinned TrureTuring existence and universal lower-bound clauses.",
+        "domains": "Finite vertex types with asymmetric adjacency, integer labels in consecutive positive intervals, and natural cycle lengths. Fin 3 × Fin L indexes the ornament.",
+        "evidence": {
+          "audit_sha256": "1c99f07d259b6c1046764f2a1495e5fa323a4eb52ce5a0db07e8ca2852895891",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9e4e25e9e5e98f5999d2a5b039a377e635e840db1bc5a1b1d062276b67f3f4a5"
+        },
+        "nonvacuity": "The explicit order-seven example has 28 vertices and 42 arcs with zero weight at every vertex.",
+        "preparer": "site-publication-5ed7a38cbd4a5e4f0b19e36c8875ebd9e8a6b005",
+        "reviewer": "site-review-7CZteEfllYXmhTtCMU8Fs4GDFRUSa4BgFX17Px8bGG0",
+        "source_sha256": "0eb2c843b6e8e1f99bb787370d68fe4ef86670c915d19f50ba06109b66c835ff",
+        "target_digest": "240bc707f941e45f5875018ddec4165266747f221c47273ebac09f156af909e2"
+      },
       "source": {
         "authors": [
           "Roza Aceska",
@@ -37,7 +61,7 @@
         "revision": "5ed7a38cbd4a5e4f0b19e36c8875ebd9e8a6b005",
         "sha256": "0eb2c843b6e8e1f99bb787370d68fe4ef86670c915d19f50ba06109b66c835ff"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "240bc707f941e45f5875018ddec4165266747f221c47273ebac09f156af909e2"
     }
   }
