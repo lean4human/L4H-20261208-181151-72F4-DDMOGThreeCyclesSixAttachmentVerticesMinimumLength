@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The base is an orientation of a finite simple graph of order $n$ with a specified DDM labeling $g$ bijective onto $\\{1,\\ldots,n\\}$.",
+      "id": "finite-oriented-ddm-base",
+      "lean_fragment": "∃ (V : Type) (_ : Fintype V) (G : Digraph V) (g : V → ℤ),\n      Std.Asymm G.Adj ∧ IsDDMLabeling G g",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "three vertex-disjoint directed $L$-cycles",
+      "id": "three-directed-cycles",
+      "lean_fragment": "abbrev SixNodeThreeCycles.Positions (L : ℕ) := Fin 3 × Fin L",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "together have one bijective labeling $h$ onto $\\{n+1,\\ldots,n+3L\\}$",
+      "id": "consecutive-ornament-labels",
+      "lean_fragment": "Set.BijOn h Set.univ\n    (Set.Icc ((Fintype.card V : ℤ) + 1) ((Fintype.card V : ℤ) + Fintype.card W))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $w(x)=a>0$, add the arc from $x$ to the base vertex labeled $a$. If $w(x)=-a<0$, add the arc from that base vertex to $x$.",
+      "id": "unshifted-weighted-sum",
+      "lean_fragment": "| .inl v, .inl u => G.Adj v u\n    | .inr x, .inr y => H.Adj x y\n    | .inl v, .inr x => weight H h x = -g v\n    | .inr x, .inl v => weight H h x = g v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The joined graph must be oriented, its combined labeling must be DDM, and exactly six distinct base vertices must be incident to cross arcs.",
+      "id": "six-distinct-attachment-vertices",
+      "lean_fragment": "Std.Asymm joined.Adj ∧\n  IsDDMLabeling joined (Sum.elim g h) ∧\n  (Finset.univ.filter fun v => ∃ x,\n    joined.Adj (.inl v) (.inr x) ∨ joined.Adj (.inr x) (.inl v)).card = 6",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove attainment at $L=7$ and the bound $L\\ge 7$ for every feasible attachment on any such base.",
+      "id": "attained-minimum",
+      "lean_fragment": "IsLeast SixNodeThreeCycles.feasibleLengths 7",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5ed7a38cbd4a5e4f0b19e36c8875ebd9e8a6b005",
+  "reading": {
+    "en": {
+      "contribution": "Three directed heptagons attain the minimum on an edgeless order-seven base. Every feasible attachment on a finite oriented base with its specified DDM labeling has common length at least seven.",
+      "credit": "Roza Aceska, McKailyn Lort, Allison Ripperger and Zach Wilcher posed Question 1.10 in arXiv:2611.10196v1. The TrureTuring contributors proved this instance in threeCycles_sixNode_minimum at b89bb4cfce96ac716857dc8d6ff588befbf65ffd.",
+      "motivation": "Question 1.10 minimizes common cycle length with cycle count and attachment count prescribed. This instance uses three directed cycles and six attachment vertices.",
+      "statement": "Restrict Question 1.10 to $p=3$ and $s=6$. A common length $L\\ge 3$ is feasible if three vertex-disjoint directed $L$-cycles form an ornament with exactly six attachment vertices on some finite difference distance magic oriented base with its given labeling. Prove that the least feasible length is $7$. Prove attainment at $L=7$ and the bound $L\\ge 7$ for every feasible attachment on any such base.",
+      "title": "Minimum common length of three directed cycles with exactly six attachment vertices"
+    },
+    "zh": {
+      "contribution": "三个有向七边形可在七阶无边基图上达到最小值。任意带指定差分距离幻标号的有限定向基图上的可行连接，公共圈长均至少为七。",
+      "credit": "Roza Aceska、McKailyn Lort、Allison Ripperger 与 Zach Wilcher 在 arXiv:2611.10196v1 提出问题 1.10。TrureTuring 贡献者在固定提交 b89bb4cfce96ac716857dc8d6ff588befbf65ffd 的 threeCycles_sixNode_minimum 中证明此特例。",
+      "motivation": "问题 1.10 给定有向圈数与连接点数，询问最小公共圈长。本题固定三个有向圈和恰六个连接点。",
+      "statement": "将问题 1.10 限定为 $p=3$、$s=6$。若存在一个有限差分距离幻定向基图及其指定标号，使三个顶点互不相交的有向 $L$ 圈构成恰有六个连接点的饰图，则称公共圈长 $L\\ge 3$ 可行。证明最小可行圈长为 $7$。证明 $L=7$ 可达，并证明对任意这样的基图，每个可行的连接均满足 $L\\ge 7$。",
+      "title": "恰有六个连接点的三个有向圈的最小公共圈长"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-181151-72F4-DDMOGThreeCyclesSixAttachmentVerticesMinimumLength",
+  "review_scope": {
+    "boundary_cases": "L starts at three. Isolated vertices and edgeless bases are permitted. Six distinct base endpoints require at least six base vertices.",
+    "correspondence": {
+      "conclusion": "Seven belongs to the feasible set, and every feasible common length is at least seven.",
+      "correspondence": "The exact Lean target implements the weighted sum with signed cross arcs and counts distinct incident base vertices. IsLeast captures attainment and the lower bound.",
+      "definitions": "Definitions 1.1–1.2 specify finite simple orientations and DDM labels. Definitions 1.4–1.5 and equation (1) specify the unshifted weighted sum, label ranges and number of attachment vertices.",
+      "hypotheses": "Feasibility requires a finite oriented DDM base with its specified labeling, three disjoint directed cycles of common length L ≥ 3, and one ornament labeling producing a DDM join at exactly six sites.",
+      "reviewer": "site-review-7CZteEfllYXmhTtCMU8Fs4GDFRUSa4BgFX17Px8bGG0",
+      "scope": "The minimum ranges over finite labeled bases. The witness has order seven, and the lower bound applies at arbitrary base order.",
+      "source_statement": "Aceska, Lort, Ripperger and Wilcher, Questions of minimality for DDMOGs and cycle ornaments, arXiv:2611.10196v1, 6 November 2026, §1.2, p. 4, Question 1.10 at p = 3 and s = 6."
+    },
+    "dependencies": "The target uses Mathlib. The supplied solution invokes the pinned TrureTuring existence and universal lower-bound clauses.",
+    "domains": "Finite vertex types with asymmetric adjacency, integer labels in consecutive positive intervals, and natural cycle lengths. Fin 3 × Fin L indexes the ornament.",
+    "nonvacuity": "The explicit order-seven example has 28 vertices and 42 arcs with zero weight at every vertex.",
+    "preparer": "site-publication-5ed7a38cbd4a5e4f0b19e36c8875ebd9e8a6b005",
+    "reviewer": "site-review-7CZteEfllYXmhTtCMU8Fs4GDFRUSa4BgFX17Px8bGG0",
+    "source_sha256": "0eb2c843b6e8e1f99bb787370d68fe4ef86670c915d19f50ba06109b66c835ff",
+    "target_digest": "240bc707f941e45f5875018ddec4165266747f221c47273ebac09f156af909e2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Roza Aceska",
+      "McKailyn Lort",
+      "Allison Ripperger",
+      "Zach Wilcher"
+    ],
+    "locator": "arXiv:2611.10196v1, §1.2 Question 1.10 at p = 3 and s = 6 (p. 4), with §1.1 Definitions 1.1–1.5, equation (1) and Theorem 1.7.",
+    "path": "README.md",
+    "prior_credit": "Aceska, Lort, Ripperger and Wilcher posed Question 1.10. Their Proposition 2.7 constructs six directed 4-cycles with six attachment vertices. The TrureTuring contributors proved the three-cycle, six-attachment case in threeCycles_sixNode_minimum at b89bb4cfce96ac716857dc8d6ff588befbf65ffd. They prove the universal length lower bound and attain it on every labeled oriented DDM base of order seven. For length seven the balance parity excludes even base orders.",
+    "revision": "5ed7a38cbd4a5e4f0b19e36c8875ebd9e8a6b005",
+    "sha256": "0eb2c843b6e8e1f99bb787370d68fe4ef86670c915d19f50ba06109b66c835ff"
+  },
+  "source_digest": "0eb2c843b6e8e1f99bb787370d68fe4ef86670c915d19f50ba06109b66c835ff",
+  "sources": {
+    "README.md": {
+      "sha256": "0eb2c843b6e8e1f99bb787370d68fe4ef86670c915d19f50ba06109b66c835ff"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.Digraph.Orientation\nimport Mathlib.Algebra.BigOperators.Fin\nimport Mathlib.Data.Int.Interval\nimport Mathlib.Tactic\n\nopen scoped BigOperators\n\nopen Classical in\n/-- Vertex weight is the incoming label sum minus the outgoing label sum. -/\nnoncomputable def SixNodeThreeCycles.weight {V : Type} [Fintype V]\n    (D : Digraph V) (f : V → ℤ) (x : V) : ℤ :=\n  (∑ y, if y ∈ {y | D.Adj y x} then f y else 0) -\n    (∑ y, if y ∈ {y | D.Adj x y} then f y else 0)\n\n/-- A consecutive bijection with one common weight. That weight is zero on an\noriented graph, as recorded after Definition 1.2. -/\ndef SixNodeThreeCycles.IsDDMLabeling {V : Type} [Fintype V]\n    (D : Digraph V) (f : V → ℤ) : Prop :=\n  Set.BijOn f Set.univ (Set.Icc (1 : ℤ) (Fintype.card V : ℤ)) ∧\n    ∃ k : ℕ, ∀ v, weight D f v = (k : ℤ)\n\n/-- The first coordinate identifies one of the three cycles. -/\nabbrev SixNodeThreeCycles.Positions (L : ℕ) := Fin 3 × Fin L\n\n/-- Each arc points to the cyclic successor within the same component. -/\ndef SixNodeThreeCycles.cycles (L : ℕ) [NeZero L] : Digraph (Positions L) :=\n  ⟨fun x y => y = (x.1, x.2 + 1)⟩\n\n/-- Definition 1.4 at shift zero. Positive ornament weights send arcs to\nthe corresponding base vertex and negative weights receive arcs from it. -/\nnoncomputable def SixNodeThreeCycles.weightedJoin {V W : Type} [Fintype W]\n    (G : Digraph V) (g : V → ℤ) (H : Digraph W) (h : W → ℤ) : Digraph (V ⊕ W) where\n  Adj\n    | .inl v, .inl u => G.Adj v u\n    | .inr x, .inr y => H.Adj x y\n    | .inl v, .inr x => weight H h x = -g v\n    | .inr x, .inl v => weight H h x = g v\n\nopen Classical in\n/-- Definition 1.5 with exactly six distinct base vertices incident to\ncross arcs. The combined labeling preserves both given label functions. -/\ndef SixNodeThreeCycles.Attaches {V W : Type} [Fintype V] [Fintype W]\n    (G : Digraph V) (g : V → ℤ) (H : Digraph W) (h : W → ℤ) : Prop :=\n  Set.BijOn h Set.univ\n    (Set.Icc ((Fintype.card V : ℤ) + 1) ((Fintype.card V : ℤ) + Fintype.card W)) ∧\n  (∀ x, weight H h x = 0 ∨ ∃ v, |weight H h x| = g v) ∧\n  let joined := weightedJoin G g H h\n  Std.Asymm joined.Adj ∧\n  IsDDMLabeling joined (Sum.elim g h) ∧\n  (Finset.univ.filter fun v => ∃ x,\n    joined.Adj (.inl v) (.inr x) ∨ joined.Adj (.inr x) (.inl v)).card = 6\n\n/-- Feasibility quantifies over all finite oriented bases with a given DDM\nlabeling, and requires one joint labeling of the three cycles. -/\ndef SixNodeThreeCycles.feasibleLengths : Set ℕ :=\n  {L | ∃ hL : 3 ≤ L, letI : NeZero L := ⟨by omega⟩\n    ∃ (V : Type) (_ : Fintype V) (G : Digraph V) (g : V → ℤ),\n      Std.Asymm G.Adj ∧ IsDDMLabeling G g ∧\n        ∃ h, Attaches G g (cycles L) h}\n\ndef wishpool_target_prop : Prop :=\n  IsLeast SixNodeThreeCycles.feasibleLengths 7\n",
+    "state": "preparing",
+    "target_digest": "240bc707f941e45f5875018ddec4165266747f221c47273ebac09f156af909e2"
+  },
+  "target_id": "proposition"
+}
